@@ -106,7 +106,7 @@ from .lab05 import (
     verify_lab05,
 )
 from .openai_compatible import run_openrouter
-from .report_submission import prepare_report
+from .report_submission import DEFAULT_MAX_HEIGHT, DEFAULT_MAX_WIDTH, prepare_report
 from .workflow import (
     ACCEPTED_FILENAME,
     DECISION_FILENAME,
@@ -179,6 +179,11 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         help="Submission copy (default: <report-dir>/submission/REPORT.md).",
     )
+
+    prepare_report_command.add_argument('--max-width', type=int, default=DEFAULT_MAX_WIDTH,
+        help='Maximum embedded image width in pixels (default: %(default)s).')
+    prepare_report_command.add_argument('--max-height', type=int, default=DEFAULT_MAX_HEIGHT,
+        help='Maximum embedded image height in pixels (default: %(default)s).')
 
     lab02 = commands.add_parser("lab02", help="Run the Laboratory 02 governed workflow.")
     lab02_commands = lab02.add_subparsers(dest="lab02_command", required=True)
@@ -734,6 +739,28 @@ def _build_parser() -> argparse.ArgumentParser:
             else:
                 generation.add_argument('--runs-dir', type=Path, required=True)
 
+    lab07 = commands.add_parser('lab07', help='Observe a bounded model-selected read.')
+    lab07_commands = lab07.add_subparsers(dest='lab07_command', required=True)
+    for command in ('init-report', 'validate-report', 'verify'):
+        reporting = lab07_commands.add_parser(command)
+        reporting.add_argument('--report-dir', type=Path, required=True)
+        if command == 'verify':
+            reporting.add_argument('--final-commit', required=True)
+    boundaries = lab07_commands.add_parser('check-boundaries', help='Controlled diagnostic transports; no live model calls.')
+    boundaries.add_argument('--first-action-dir', type=Path, required=True)
+    boundaries.add_argument('--output-dir', type=Path, required=True)
+    first = lab07_commands.add_parser('run-first-action')
+    first.add_argument('--model', required=True)
+    first.add_argument('--output-dir', type=Path, required=True)
+    continuation = lab07_commands.add_parser('continue-adaptive', help='Continue one bounded prerequisite task.')
+    continuation.add_argument('--first-action-dir', type=Path, required=True)
+    continuation.add_argument('--model', required=True)
+    continuation.add_argument('--output-dir', type=Path, required=True)
+    fixed = lab07_commands.add_parser('run-fixed', help='Admit the same retained read and generate once without model decisions.')
+    fixed.add_argument('--first-action-dir', type=Path, required=True)
+    fixed.add_argument('--model', required=True)
+    fixed.add_argument('--output-dir', type=Path, required=True)
+
     return parser
 
 
@@ -790,7 +817,10 @@ def _run_doctor(args: argparse.Namespace) -> int:
 
 
 def _run_prepare_report(args: argparse.Namespace) -> int:
-    output_path, image_count = prepare_report(args.report, output_path=args.output)
+    if args.max_width <= 0 or args.max_height <= 0:
+        raise WorkflowError('Embedded image bounds must be positive integers.')
+    output_path, image_count = prepare_report(args.report, output_path=args.output,
+        max_width=args.max_width, max_height=args.max_height)
     print(f"Wrote the submission report to {output_path}.")
     print(f"Embedded images: {image_count}")
     return 0
@@ -1559,6 +1589,36 @@ def _run_lab06(args: argparse.Namespace) -> int:
     raise WorkflowError(f"Unknown Laboratory 06 command: {args.lab06_command}")
 
 
+def _run_lab07(args: argparse.Namespace) -> int:
+    if args.lab07_command in ('init-report', 'validate-report', 'verify'):
+        from . import lab07_reporting
+        if args.lab07_command == 'init-report':
+            result = lab07_reporting.init_report(report_dir=args.report_dir)
+            key = 'status'
+        elif args.lab07_command == 'verify':
+            result = lab07_reporting.verify(report_dir=args.report_dir, final_commit=args.final_commit)
+            key = 'outcome'
+        else:
+            result = lab07_reporting.validate_report(report_dir=args.report_dir)
+            key = 'status'
+        print(json.dumps(result, ensure_ascii=False))
+        return 0 if result[key] == 'passed' else 1
+    from .lab07 import run_first_action
+    from .lab07_loop import continue_adaptive
+    if args.lab07_command == 'check-boundaries':
+        from .lab07_boundaries import run_boundary_checks
+        result = run_boundary_checks(first_action_dir=args.first_action_dir, output_dir=args.output_dir)
+    elif args.lab07_command == 'run-fixed':
+        from .lab07_comparison import run_fixed
+        result = run_fixed(first_action_dir=args.first_action_dir, model_id=args.model, output_dir=args.output_dir)
+    elif args.lab07_command == 'continue-adaptive':
+        result = continue_adaptive(first_action_dir=args.first_action_dir, model_id=args.model, output_dir=args.output_dir)
+    else:
+        result = run_first_action(model_id=args.model, output_dir=args.output_dir)
+    print(json.dumps(result, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     handlers = {
@@ -1572,6 +1632,7 @@ def main(argv: list[str] | None = None) -> int:
         "lab04": _run_lab04,
         "lab05": _run_lab05,
         "lab06": _run_lab06,
+        "lab07": _run_lab07,
     }
     try:
         return handlers[args.command](args)
