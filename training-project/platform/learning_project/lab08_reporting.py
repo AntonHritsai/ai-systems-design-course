@@ -4,11 +4,12 @@ from pathlib import Path
 
 from .lab04 import _write_new_output
 from .report_contract import validate_report_contract, verify_report_contract
+from .report_submission import LAB08_FINAL_FIGURE_NOTE, LAB08_FINAL_SCREENSHOT
 from .workflow import WorkflowError
 
 HEADINGS = ('Ідентифікація', 'Мета роботи', 'Хід виконання', 'Висновки')
 SCREENSHOTS = ('01-read-only-attempt.png', '02-request-inspection.png',
-               '03-graph-recovery.png', '04-controlled-stop.png', '05-final-verification.png')
+               '03-graph-recovery.png', '04-controlled-stop.png', LAB08_FINAL_SCREENSHOT)
 EVIDENCE = ('first-read/trace.json', 'adaptive/run-metadata.json',
             'recovery/restored-collection/accepted.json', 'recovery/graph.json',
             'recovery/paths-1.json', 'stop-check/summary.json',
@@ -37,7 +38,8 @@ def validate_report(report_dir: Path) -> dict:
         screenshots=SCREENSHOTS, required_evidence=EVIDENCE if complete else (),
         internal_stage_pattern=r'\b(?:Authoring\s+(?:Stage|Gate)|Stage\s+[A-E])\b',
         evidence_present_message='required evidence inventory checked for the recorded completion state',
-        personal_branch_pattern=r'lab08/[A-Za-z0-9._-]+', personal_branch_example='lab08/<student-id>')
+        personal_branch_pattern=r'lab08/[A-Za-z0-9._-]+', personal_branch_example='lab08/<student-id>',
+        final_screenshot_note=LAB08_FINAL_FIGURE_NOTE)
     filled = not re.search(r'^\[[^\n]+\]\s*$', text, re.M) and 'Заповнити звіт українською мовою' not in text
     result['checks'].append({'check_id': 'report-prompts', 'status': 'passed' if filled else 'failed',
                              'message': 'replace template instructions and prompts'})

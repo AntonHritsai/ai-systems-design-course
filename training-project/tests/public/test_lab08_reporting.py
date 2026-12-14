@@ -2,6 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
 from PIL import Image
 from learning_project.cli import main
 
@@ -23,7 +24,8 @@ def test_lab08_console_formats(tmp_path, monkeypatch, capsys):
     assert human.err == machine.err == ''
 
 
-def test_lab08_reporting_route(tmp_path, monkeypatch):
+@pytest.mark.parametrize('legacy', [False, True])
+def test_lab08_reporting_route(tmp_path, monkeypatch, legacy):
     monkeypatch.chdir(tmp_path)
     report = Path('reports/lab08')
     args = ['--report-dir', str(report)]
@@ -40,8 +42,15 @@ def test_lab08_reporting_route(tmp_path, monkeypatch):
     text = text.replace('URL форка:', 'URL форка: https://github.com/test-student/course')
     text = text.replace('Особиста гілка:', 'Особиста гілка: lab08/test-student')
     text = text.replace('`complete` або `honest-partial`', '`honest-partial`')
+    note = 'Рисунок 5 із результатом остаточної перевірки наведено лише в копії звіту для Teams.'
+    final_target = 'screenshots/05-final-verification.png'
+    assert note in text and final_target not in text
+    if legacy:
+        text = text.replace(note, '![Результат остаточної перевірки](screenshots/05-final-verification.png)')
     source.write_text(text, encoding='utf-8')
-    for image in re.findall(r'\]\((screenshots/[^)]+)\)', text)[:-1]:
+    for image in re.findall(r'\]\((screenshots/[^)]+)\)', text):
+        if image == final_target:
+            continue
         Image.new('RGB', (12, 12)).save(report/image)
     assert main(['lab08', 'validate-report', *args]) == 0
     def git(*argv):
@@ -52,9 +61,18 @@ def test_lab08_reporting_route(tmp_path, monkeypatch):
     head = git('rev-parse', 'HEAD')
     verify = ['lab08', 'verify', *args, '--final-commit', head]
     assert main(verify) == 0
+    assert main(['prepare-report', str(source)]) != 0
+    assert not (report/'submission/REPORT.md').exists()
+    assert not git('ls-files', '--', str(report/final_target))
     Image.new('RGB', (12, 12)).save(report/'screenshots/05-final-verification.png')
     assert main(['prepare-report', str(source)]) == 0
     output = (report/'submission/REPORT.md').read_text(encoding='utf-8')
     assert output.count('data:image/') == 5
+    assert note not in output and final_target not in output
+    assert '![Результат остаточної перевірки](data:image/png;base64,' in output
+    if not legacy:
+        assert 'Рисунок 5 — Результат остаточної перевірки' in output
+    assert source.read_text(encoding='utf-8') == text
+    assert git('rev-parse', 'HEAD') == head
     source.write_text(text+'\nChanged after commit.\n', encoding='utf-8')
     assert main(verify) != 0

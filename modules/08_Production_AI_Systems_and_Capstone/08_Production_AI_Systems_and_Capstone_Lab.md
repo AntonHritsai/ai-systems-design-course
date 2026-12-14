@@ -167,7 +167,7 @@ uv run --locked learning-project lab08 verify --report-dir reports/lab08 --final
 
 Continue to packaging only if verification reports `outcome: passed` for the exact current HEAD, including for an `honest-partial` report. If verification fails, inspect the failed checks. Correct the report or file inventory without rewriting runtime evidence, validate again, commit any corrections, and verify the resulting HEAD. Do not submit a failed verification as a passing result.
 
-A passing result checks the submitted file inventory and its binding to the current Git commit. It does not certify answer quality or the recommendation. Capture the actual verification output as `05-final-verification.png`. Do not edit the committed report to insert the hash. Prepare the Teams copy after capturing the last screenshot:
+A passing result checks the submitted file inventory and its binding to the current Git commit. It does not certify answer quality or the recommendation. Capture the actual verification output as `05-final-verification.png`. Do not edit the committed report to insert the hash. The source report on GitHub contains a note instead of figure 5. Leave that note unchanged. After capturing the last screenshot, generate the Teams copy to replace the note with the embedded figure:
 
 ```text
 uv run --locked learning-project prepare-report reports/lab08/REPORT.md

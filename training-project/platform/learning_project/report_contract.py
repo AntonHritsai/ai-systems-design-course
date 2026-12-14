@@ -37,6 +37,7 @@ def validate_report_contract(
     evidence_present_message: str,
     personal_branch_pattern: str | None = None,
     personal_branch_example: str | None = None,
+    final_screenshot_note: str | None = None,
 ) -> dict:
     """Validate one laboratory's public report and evidence inventory."""
     checks: list[dict[str, str]] = []
@@ -103,10 +104,16 @@ def validate_report_contract(
     def check_screenshots() -> str:
         image_targets = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", text)
         expected_targets = [f"screenshots/{name}" for name in screenshots]
+        note_count = text.splitlines().count(final_screenshot_note) if final_screenshot_note else 0
+        if note_count:
+            _require(note_count == 1, "REPORT.md must contain exactly one Teams-only screenshot note.")
+            expected_targets = expected_targets[:-1]
         _require(
             image_targets == expected_targets,
             "REPORT.md must contain exactly these relative screenshot links in order: "
-            + ", ".join(screenshots),
+            + ", ".join(expected_targets)
+            + ("; keep the Teams-only screenshot note instead of a final image link."
+               if note_count else ""),
         )
         screenshot_dir = report_dir / "screenshots"
         missing = [name for name in screenshots[:-1] if not (screenshot_dir / name).is_file()]
@@ -114,7 +121,7 @@ def validate_report_contract(
         actual = {path.name for path in screenshot_dir.glob("*.png")} if screenshot_dir.is_dir() else set()
         unexpected = sorted(actual - set(screenshots))
         _require(not unexpected, "Unexpected screenshot files are present: " + ", ".join(unexpected))
-        return (f"{len(screenshots)} exact relative links and "
+        return (f"{len(expected_targets)} exact relative links and "
                 f"{len(screenshots) - 1} pre-verification screenshot files are present")
 
     def check_evidence() -> str:
