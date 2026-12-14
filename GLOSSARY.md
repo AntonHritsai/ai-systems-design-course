@@ -36,6 +36,7 @@
 | Authorized human reviewer | Уповноважений рецензент |
 | Authorized writer | Уповноважений засіб запису |
 | Autoregressive language model | Авторегресійна мовна модель |
+| Backup | Резервна копія |
 | Benchmark | Бенчмарк |
 | Binary source-support screening | Бінарний скринінг підкріплення джерелом |
 | Boundary rule | Правило межі |
@@ -75,6 +76,8 @@
 | Criterion | Критерій |
 | Data leakage | Витік даних |
 | Data quality | Якість даних |
+| Data restoration | Відновлення даних |
+| Deployment | Розгортання |
 | Design pattern | Патерн проєктування |
 | Deterministic invariant gate | Шлюз детермінованих інваріантів |
 | Development case | Випадок для розроблення |
@@ -93,12 +96,16 @@
 | Evaluation set | Набір даних для оцінювання |
 | Evaluator variability | Мінливість оцінювача |
 | Evaluator-only expected result | Очікуваний результат, призначений лише для оцінювача |
+| Event log | Журнал подій |
 | Evidence-bound | Прив’язаний до свідчень |
 | Evolvability | Еволюційність |
+| Exact caching | Точне кешування |
 | Exact check | Точна перевірка |
+| Execution trace | Траса виконання |
 | Experiment baseline | Базова конфігурація експерименту |
 | Fallback | Запасний шлях |
 | Fallback portability | Портативність запасного шляху |
+| Feedback loop | Контур зворотного зв’язку |
 | Fine-tuning | Донавчання |
 | Fitness functions | Функції придатності |
 | Fork | Форк |
@@ -153,6 +160,7 @@
 | Model-backed concept-proposal operation | Операція пропозиції поняття з використанням моделі |
 | Model-backed prerequisite-explanation operation | Операція пояснення передумов із використанням моделі |
 | Modular monolith | Модульний моноліт |
+| Monitoring | Моніторинг |
 | Multi-agent system | Багатоагентна система |
 | Mutation authority | Повноваження змінювати стан |
 | Next-token generation | Генерування наступного токена |
@@ -226,6 +234,7 @@
 | Screenshot | Знімок екрана |
 | Selection record | Запис відбору |
 | Semantic acceptance gate | Шлюз семантичного приймання |
+| Semantic caching | Семантичне кешування |
 | Semantic review | Семантичний розгляд |
 | Semantic similarity | Семантична подібність |
 | Serving | Обслуговування |
@@ -268,6 +277,7 @@
 | Unsupported generation | Непідкріплене генерування |
 | Use case | Сценарій використання |
 | Usefulness threshold | Поріг корисності |
+| User feedback | Зворотний зв’язок від користувача |
 | Vector index | Векторний індекс |
 | Vector-similarity measure | Міра векторної подібності |
 | Write-once | Одноразовий запис |

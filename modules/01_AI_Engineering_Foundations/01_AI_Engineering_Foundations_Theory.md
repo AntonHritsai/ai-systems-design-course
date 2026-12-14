@@ -1,6 +1,6 @@
 # Module 01: AI Engineering Foundations — Theory
 
-> **Status:** Work in Progress — technical-role wording revised on 2026-09-15; instructor re-approval pending
+> **Status:** Ready for Students
 
 > **Source-page note:** Page numbers in `Further reading` blocks refer to the current working PDF editions. They are edition-specific and must be rechecked if the course changes to another print, EPUB, PDF, or online edition.
 

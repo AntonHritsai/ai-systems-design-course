@@ -26,6 +26,13 @@ DEFAULT_MAX_WIDTH = 800
 DEFAULT_MAX_HEIGHT = 600
 SUBMISSION_DIRNAME = "submission"
 SUBMISSION_FILENAME = "REPORT.md"
+LAB08_FINAL_FIGURE_NOTE = "Рисунок 5 із результатом остаточної перевірки наведено лише в копії звіту для Teams."
+LAB08_FINAL_SCREENSHOT = "05-final-verification.png"
+LAB08_FINAL_FIGURE = (
+    "Результат остаточної перевірки показано на рисунку 5.\n\n"
+    f"![Результат остаточної перевірки](screenshots/{LAB08_FINAL_SCREENSHOT})\n\n"
+    "Рисунок 5 — Результат остаточної перевірки"
+)
 
 
 def prepare_report(
@@ -48,6 +55,12 @@ def prepare_report(
         raise WorkflowError("The submission copy must not overwrite the source report.")
 
     report_text = source.read_text(encoding="utf-8")
+    # Expand the GitHub-safe note only in the generated copy. The existing
+    # image encoder then requires the actual post-verification screenshot.
+    report_text = re.sub(
+        rf"^{re.escape(LAB08_FINAL_FIGURE_NOTE)}$", LAB08_FINAL_FIGURE,
+        report_text, flags=re.MULTILINE,
+    )
     embedded, image_count = _embed_local_images(
         report_text,
         report_path=source,
