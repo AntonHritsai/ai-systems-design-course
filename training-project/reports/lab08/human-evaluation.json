@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-12-14T22:36:12.060725+02:00",
+  "evaluator": "Користувач — автор роботи, підтвердження в діалозі",
+  "basis": "AP-1 та AP-2 із adaptive/decision-1/generation/request.json; критерії кроку 4 ЛР07",
+  "actual_outcome": "adaptive/decision-1/generation/outcome.json",
+  "user_confirmation": "Підтверджую: перевірку пояснення пройдено, завдання виконано",
+  "prerequisite_explanation_check": "passed",
+  "task_accomplishment": "accomplished",
+  "claim_checks": [
+    {
+      "claim": 1,
+      "source": "AP-1",
+      "judgment": "supported; teaching-route qualification retained"
+    },
+    {
+      "claim": 2,
+      "source": "AP-2",
+      "judgment": "supported; question vector, comparison with stored retrieval-unit vectors, candidate matching"
+    }
+  ],
+  "human_evaluation_seconds": null,
+  "timing_note": "Час власного оцінювання користувач не повідомляв; невідомий, не нуль."
+}

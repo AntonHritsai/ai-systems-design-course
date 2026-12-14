@@ -1,0 +1,9 @@
+{
+  "os_account": "antonygritsai",
+  "observed_at": "2026-12-14T22:32:57.536869+02:00",
+  "restored_sha256": "29f066df0d4c68eb9ede9762c215b490f8d2852f48ee89da468fe2e303fa3dfe",
+  "byte_equal": true,
+  "collection_version": "lab06-teaching-v1",
+  "graph_verification_stdout": "Graph verification passed for 3 nodes and 2 edges; source support remains a human judgment.",
+  "path_checks": "passed"
+}

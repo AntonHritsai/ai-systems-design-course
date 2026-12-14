@@ -1,0 +1,38 @@
+{
+  "os_account": "antonygritsai",
+  "observed_at": "2026-12-14T22:32:57.047405+02:00",
+  "request_count": 2,
+  "pairs": [
+    {
+      "previous": "reports/lab08/adaptive/decision-1/request.json",
+      "next": "reports/lab08/adaptive/decision-2/request.json",
+      "previous_task_progress": {
+        "completed read query": "why a query embedding is needed for embedding-based retrieval",
+        "read status": "candidates returned"
+      },
+      "next_task_progress": {
+        "generation return": {
+          "outcome_type": "generated prerequisite explanation",
+          "claims": [
+            {
+              "text": "In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.",
+              "fragment_ids": [
+                "AP-1"
+              ]
+            },
+            {
+              "text": "A query embedding represents the question as a vector so it can be compared with stored vectors representing retrieval units, which explains how the question can be matched to candidate retrieval units.",
+              "fragment_ids": [
+                "AP-2"
+              ]
+            }
+          ]
+        }
+      },
+      "supplied_source_evidence_equal": true,
+      "next_generation_return_matches_previous_outcome": true,
+      "generation_return_present_in_previous_request": false,
+      "generation_return_copy_count_in_next_request": 1
+    }
+  ]
+}

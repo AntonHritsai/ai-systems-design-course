@@ -1,0 +1,9 @@
+{
+  "os_account": "antonygritsai",
+  "observed_at": "2026-12-14T22:32:57.695277+02:00",
+  "absent": {
+    "stop-check/interrupted/decision-1/action.json": true,
+    "stop-check/interrupted/decision-1/generation": true,
+    "stop-check/interrupted/decision-2": true
+  }
+}

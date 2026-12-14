@@ -1,0 +1,55 @@
+{
+  "os_account": "antonygritsai",
+  "observed_at": "2026-12-14T22:32:57.880858+02:00",
+  "live_call_count": 4,
+  "calls": [
+    {
+      "file": "reports/lab08/first-read/provider-response.json",
+      "usage": {
+        "input_tokens": 15243,
+        "output_tokens": 318,
+        "thinking_tokens": 279,
+        "cache_read_tokens": 0,
+        "total_tokens": 15561
+      }
+    },
+    {
+      "file": "reports/lab08/adaptive/decision-1/provider-response.json",
+      "usage": {
+        "input_tokens": 15354,
+        "output_tokens": 321,
+        "thinking_tokens": 304,
+        "cache_read_tokens": 0,
+        "total_tokens": 15675
+      }
+    },
+    {
+      "file": "reports/lab08/adaptive/decision-2/provider-response.json",
+      "usage": {
+        "input_tokens": 15421,
+        "output_tokens": 237,
+        "thinking_tokens": 226,
+        "cache_read_tokens": 0,
+        "total_tokens": 15658
+      }
+    },
+    {
+      "file": "reports/lab08/adaptive/decision-1/generation/provider-response.json",
+      "usage": {
+        "input_tokens": 15265,
+        "output_tokens": 370,
+        "thinking_tokens": 235,
+        "cache_read_tokens": 0,
+        "total_tokens": 15635
+      }
+    }
+  ],
+  "total_tokens": 62529,
+  "first_provider_process_seconds": 9.613802167004906,
+  "continuation_seconds": 21.1932239170128,
+  "first_cli_time": "real 10.07\nuser 0.43\nsys 0.44",
+  "adaptive_cli_time": "real 21.93\nuser 1.22\nsys 1.57",
+  "whole_task_time_including_preparation_and_human_evaluation": null,
+  "human_evaluation_seconds": null,
+  "configuration_comparison": "not performed; no removable duplicate justified"
+}

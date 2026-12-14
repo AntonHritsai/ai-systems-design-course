@@ -1,0 +1,5 @@
+{
+  "stdout": "{\"conversation_id\":\"ef362e77-dba6-4d49-a044-3a41e03af95b\",\"status\":\"SUCCESS\",\"response\":\"{\\n  \\\"outcome_type\\\": \\\"generated prerequisite explanation\\\",\\n  \\\"claims\\\": [\\n    {\\n      \\\"text\\\": \\\"In this teaching route, understanding embedding-based retrieval requires understanding a query embedding.\\\",\\n      \\\"fragment_ids\\\": [\\n        \\\"AP-1\\\"\\n      ]\\n    },\\n    {\\n      \\\"text\\\": \\\"A query embedding represents the question as a vector so it can be compared with stored vectors representing retrieval units, which explains how the question can be matched to candidate retrieval units.\\\",\\n      \\\"fragment_ids\\\": [\\n        \\\"AP-2\\\"\\n      ]\\n    }\\n  ]\\n}\\n\",\"duration_seconds\":3.893563,\"num_turns\":1,\"usage\":{\"input_tokens\":15265,\"output_tokens\":370,\"thinking_tokens\":235,\"cache_read_tokens\":0,\"total_tokens\":15635}}\n",
+  "stderr": "",
+  "returncode": 0
+}
